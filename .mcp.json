@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "domainscope": {
+      "url": "https://domainscope.scrapetheworld.org/mcp?profile=directory",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "none"
+          }
+        }
+      }
+    }
+  }
+}

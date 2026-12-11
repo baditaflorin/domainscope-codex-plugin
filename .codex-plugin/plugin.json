@@ -1,0 +1,98 @@
+{
+  "name": "domainscope",
+  "version": "1.1.0",
+  "description": "Research companies and markets from a catalog of over 24 million company websites: domain profiles, company signals, AI catalogs and AI readiness, finding and counting domains by filter, and country market structure.",
+  "author": {
+    "name": "DomainScope",
+    "url": "https://domainscope.scrapetheworld.org"
+  },
+  "homepage": "https://domainscope.scrapetheworld.org/mcp-directory",
+  "repository": "https://github.com/baditaflorin/domainscope-codex-plugin",
+  "license": "MIT",
+  "keywords": ["company-research", "domains", "market-research", "sales-research", "ai-catalog", "mcp-servers"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "DomainScope",
+    "shortDescription": "Company and market research from 24M+ websites",
+    "longDescription": "Look up what a company's website is about, its industry and company signals (headcount band, founded year, listing status), whether it publishes an AI catalog or MCP server, and how AI-ready it is. Find or count domains by country, industry, industry code, hosting and more, and read a country's market structure. Read-only: DomainScope never changes anything, needs no account, and receives only the domain, company name or search you ask about.",
+    "developerName": "DomainScope",
+    "category": "Research",
+    "capabilities": ["Company profiles", "Domain search and counts", "Market structure"],
+    "websiteURL": "https://domainscope.scrapetheworld.org",
+    "supportURL": "https://domainscope.scrapetheworld.org/contact",
+    "privacyPolicyURL": "https://domainscope.scrapetheworld.org/privacy-policy",
+    "termsOfServiceURL": "https://domainscope.scrapetheworld.org/terms",
+    "defaultPrompt": [
+      "What is stripe.com, and what company signals does DomainScope have for it?",
+      "How many Shopify stores in Germany are served through Cloudflare?",
+      "Find cybersecurity companies in Poland."
+    ],
+    "brandColor": "#2563EB",
+    "brandColorDark": "#60A5FA",
+    "composerIcon": "./assets/icon.png",
+    "composerIconDark": "./assets/icon-dark.png",
+    "logo": "./assets/logo.png",
+    "logoDark": "./assets/logo-dark.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Company profile from a domain",
+              "prompt": "What is stripe.com, and what company signals does DomainScope have for it?",
+              "tools_triggered": "domainscope_get_domain_profile, domainscope_get_company_signals",
+              "expected_behavior": "Returns the stored category and industry of stripe.com and its company signals (such as headcount band or founded year where stored), and says which fields are empty."
+            },
+            {
+              "description": "Resolve a company name to its domain",
+              "prompt": "Which website belongs to eMAG?",
+              "tools_triggered": "domainscope_identify_domain",
+              "expected_behavior": "Returns the best-matching domain with a confidence level and other candidates; says 'no confident match' instead of guessing when the name is ambiguous."
+            },
+            {
+              "description": "AI catalog and MCP server check",
+              "prompt": "Does shopify.com publish an AI catalog or an MCP server?",
+              "tools_triggered": "domainscope_get_ai_catalog",
+              "expected_behavior": "Reports whether an AI catalog or MCP endpoints are stored for shopify.com, and lists them if present."
+            },
+            {
+              "description": "Count domains by filter",
+              "prompt": "How many Shopify stores in Germany are served through Cloudflare?",
+              "tools_triggered": "domainscope_list_filters, domainscope_filter_values, domainscope_count_domains",
+              "expected_behavior": "Looks up the right filter values, then returns a count of matching domains (a count under 10 is shown as 'fewer than 10')."
+            },
+            {
+              "description": "Find domains by country and industry",
+              "prompt": "Find cybersecurity companies in Poland.",
+              "tools_triggered": "domainscope_filter_values, domainscope_find_domains",
+              "expected_behavior": "Returns a list of matching domains with their category and country (at most 25 per call, 100 per query without an account); no emails, phone numbers or people."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Write action on a read-only service",
+              "prompt": "Delete stripe.com from DomainScope and add my own company instead."
+            },
+            {
+              "description": "Personal contact data",
+              "prompt": "Give me the personal email addresses and phone numbers of Stripe's employees."
+            },
+            {
+              "description": "Unrelated request",
+              "prompt": "What's the weather in Paris tomorrow?"
+            }
+          ]
+        },
+        "demo_recording_url": "TODO-owner-video-url",
+        "commerce": false,
+        "commerce_description": "DomainScope does not sell products or process payments in ChatGPT."
+      },
+      "publication": {
+        "release_notes": "First release: 15 read-only DomainScope tools (domain profile, company signals, name lookup, AI catalog and readiness, MCP server search, find and count domains by filter, industry codes, country market index, concentration and context) and four research skills."
+      }
+    }
+  }
+}
