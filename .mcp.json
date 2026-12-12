@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "domainscope": {
-      "url": "https://domainscope.scrapetheworld.org/mcp?profile=directory",
+      "url": "https://domainscope.scrapetheworld.org/mcp?profile=directory&client=openai",
       "extensions": {
         "com.openai": {
           "auth": {

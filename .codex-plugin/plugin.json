@@ -1,6 +1,6 @@
 {
   "name": "domainscope",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Research companies and markets from a catalog of over 24 million company websites: domain profiles, company signals, AI catalogs and AI readiness, finding and counting domains by filter, and country market structure.",
   "author": {
     "name": "DomainScope",
@@ -9,16 +9,27 @@
   "homepage": "https://domainscope.scrapetheworld.org/mcp-directory",
   "repository": "https://github.com/baditaflorin/domainscope-codex-plugin",
   "license": "MIT",
-  "keywords": ["company-research", "domains", "market-research", "sales-research", "ai-catalog", "mcp-servers"],
+  "keywords": [
+    "company-research",
+    "domains",
+    "market-research",
+    "sales-research",
+    "ai-catalog",
+    "mcp-servers"
+  ],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "DomainScope",
-    "shortDescription": "Company and market research from 24M+ websites",
+    "shortDescription": "Company & market research",
     "longDescription": "Look up what a company's website is about, its industry and company signals (headcount band, founded year, listing status), whether it publishes an AI catalog or MCP server, and how AI-ready it is. Find or count domains by country, industry, industry code, hosting and more, and read a country's market structure. Read-only: DomainScope never changes anything, needs no account, and receives only the domain, company name or search you ask about.",
     "developerName": "DomainScope",
-    "category": "Research",
-    "capabilities": ["Company profiles", "Domain search and counts", "Market structure"],
+    "category": "Data & Analytics",
+    "capabilities": [
+      "Company profiles",
+      "Domain search and counts",
+      "Market structure"
+    ],
     "websiteURL": "https://domainscope.scrapetheworld.org",
     "supportURL": "https://domainscope.scrapetheworld.org/contact",
     "privacyPolicyURL": "https://domainscope.scrapetheworld.org/privacy-policy",
@@ -86,7 +97,6 @@
             }
           ]
         },
-        "demo_recording_url": "TODO-owner-video-url",
         "commerce": false,
         "commerce_description": "DomainScope does not sell products or process payments in ChatGPT."
       },
