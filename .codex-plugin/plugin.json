@@ -101,7 +101,7 @@
         "commerce_description": "DomainScope does not sell products or process payments in ChatGPT."
       },
       "publication": {
-        "release_notes": "New DomainScope logo (the fox). Tools and skills are unchanged."
+        "release_notes": "New DomainScope logo (the fox) and a fifth skill, find-and-count, for finding and counting domains by filter. Tools are unchanged."
       }
     }
   }
