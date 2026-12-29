@@ -3,7 +3,7 @@
 Research companies and markets from a catalog of over 24 million company websites: what a site is about, company signals, whether it
 publishes an AI catalog or MCP server, AI readiness, finding and counting domains by filter, and a country's market structure.
 
-This plugin connects Codex (CLI and app) to the DomainScope MCP server and adds four research skills. The same package is the one
+This plugin connects Codex (CLI and app) to the DomainScope MCP server and adds five research skills. The same package is the one
 submitted to the ChatGPT plugin directory. For Claude, use the DomainScope connector in Claude's directory or
 <https://github.com/baditaflorin/domainscope-claude-plugin>.
 
