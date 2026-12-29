@@ -1,6 +1,6 @@
 {
   "name": "domainscope",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Research companies and markets from a catalog of over 24 million company websites: domain profiles, company signals, AI catalogs and AI readiness, finding and counting domains by filter, and country market structure.",
   "author": {
     "name": "DomainScope",
@@ -101,7 +101,7 @@
         "commerce_description": "DomainScope does not sell products or process payments in ChatGPT."
       },
       "publication": {
-        "release_notes": "First release: 15 read-only DomainScope tools (domain profile, company signals, name lookup, AI catalog and readiness, MCP server search, find and count domains by filter, industry codes, country market index, concentration and context) and four research skills."
+        "release_notes": "New DomainScope logo (the fox). Tools and skills are unchanged."
       }
     }
   }
